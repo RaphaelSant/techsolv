@@ -135,7 +135,7 @@ $primeiroNome = explode(' ', $nome)[0] ?? '';
 <body>
     <main class="result-page">
         <div class="result-card">
-            <a href="index.php"><img src="assets/img/logo.svg" alt="TechSolv" height="40"></a>
+            <a href="index.php"><img src="assets/img/logo.svg" alt="TechSolv" width="153" height="40"></a>
 
             <?php if ($sucesso): ?>
                 <div class="result-icon ok"><i class="bi bi-check-lg"></i></div>

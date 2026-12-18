@@ -228,22 +228,11 @@ a {
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    padding: 0;
 }
 
 .brand img {
-    border-radius: 8px;
-}
-
-.brand-text {
-    font-weight: 600;
-    font-size: 1.25rem;
-    color: var(--brand-blue);
-    letter-spacing: -.01em;
-}
-
-.brand-text span {
-    color: var(--brand-orange-600);
+    display: block;
 }
 
 .navbar-toggler {

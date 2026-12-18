@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#0B2D47">
 
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -28,8 +28,7 @@
     <nav id="main-nav" class="navbar navbar-expand-lg fixed-top" aria-label="Navegação principal">
         <div class="container">
             <a class="navbar-brand brand" href="#inicio" aria-label="TechSolv, início">
-                <img src="assets/img/favicon.svg" alt="" width="32" height="32">
-                <span class="brand-text">Tech<span>Solv</span></span>
+                <img src="assets/img/logo.svg" alt="TechSolv" width="153" height="40">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu">
@@ -425,7 +424,7 @@
             <div class="row g-4">
                 <div class="col-lg-5">
                     <a href="#inicio" class="d-inline-block mb-3" aria-label="TechSolv, início">
-                        <img src="assets/img/logo-white.svg" alt="TechSolv" width="147" height="32">
+                        <img src="assets/img/logo-white.svg" alt="TechSolv" width="138" height="36">
                     </a>
                     <p class="footer-text">Desenvolvimento de software sob medida para cada empresa e cada desafio</p>
                     <!-- TODO: reativar com os links reais das redes sociais (href="#" levava ao topo da página)
