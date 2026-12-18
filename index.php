@@ -9,8 +9,8 @@
         content="TechSolv desenvolve software sob medida: sistemas web, aplicativos, integrações e automações criados para a realidade de cada empresa e de cada segmento.">
     <meta name="theme-color" content="#0B2D47">
 
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=<?= filemtime(__DIR__ . '/assets/img/favicon.svg') ?>">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=<?= filemtime(__DIR__ . '/assets/img/apple-touch-icon.png') ?>">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
