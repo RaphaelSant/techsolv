@@ -17,6 +17,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Rótulo do botão do menu acompanha o estado (leitores de tela)
+    const toggler = document.querySelector('.navbar-toggler');
+    if (toggler) {
+        collapseEl.addEventListener('shown.bs.collapse', () => toggler.setAttribute('aria-label', 'Fechar menu'));
+        collapseEl.addEventListener('hidden.bs.collapse', () => toggler.setAttribute('aria-label', 'Abrir menu'));
+    }
+
     // Revelação de elementos ao rolar
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
@@ -35,7 +42,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Formulário: validação do Bootstrap + estado de envio
     document.querySelectorAll('form.needs-validation').forEach(form => {
+        const fields = form.querySelectorAll('.form-control');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        // Liga cada campo à sua mensagem de erro e marca aria-invalid
+        fields.forEach(field => {
+            const feedback = field.parentElement.querySelector('.invalid-feedback');
+            if (feedback) {
+                feedback.id = feedback.id || field.id + '-erro';
+                field.setAttribute('aria-describedby', feedback.id);
+            }
+            field.addEventListener('input', () => {
+                if (form.classList.contains('was-validated')) {
+                    field.setAttribute('aria-invalid', String(!field.checkValidity()));
+                }
+            });
+        });
+
+        const setLoading = (loading) => {
+            if (!submitBtn) return;
+            submitBtn.disabled = loading;
+            submitBtn.setAttribute('aria-busy', String(loading));
+            submitBtn.querySelector('.btn-label')?.classList.toggle('d-none', loading);
+            submitBtn.querySelector('.btn-loading')?.classList.toggle('d-none', !loading);
+        };
+
         form.addEventListener('submit', (event) => {
+            fields.forEach(field => field.setAttribute('aria-invalid', String(!field.checkValidity())));
             if (!form.checkValidity()) {
                 event.preventDefault();
                 event.stopPropagation();
@@ -44,12 +77,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (firstInvalid) firstInvalid.focus();
                 return;
             }
-            const btn = form.querySelector('button[type="submit"]');
-            if (btn) {
-                btn.disabled = true;
-                btn.querySelector('.btn-label')?.classList.add('d-none');
-                btn.querySelector('.btn-loading')?.classList.remove('d-none');
-            }
+            setLoading(true);
+        });
+
+        // Voltar pelo navegador (cache bfcache) não deixa o botão travado em "Enviando..."
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) setLoading(false);
         });
     });
 });
